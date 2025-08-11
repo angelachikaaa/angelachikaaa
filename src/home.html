@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>home</title>
+  <link href="./output.css" rel="stylesheet">
+
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body>main {
+      flex: 1;
+      /* Memastikan konten utama mengisi ruang yang tersedia */
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-fadeIn {
+      animation: fadeIn 1s ease-out;
+    }
+
+    .animate-slideInLeft {
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .animate-pulse-slow {
+      animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.01);
+      }
+    }
+
+    .hover-grow {
+      transition: transform 0.3s ease;
+    }
+
+    .hover-grow:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="flex flex-col">
+
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Back Button with Brand Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="#" class="text-lg font-medium text-gray-800 hidden md:block">HAPPY'S</a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input type="text" placeholder="Search products..."
+              class="w-full bg-gray-50 text-gray-800 rounded-full px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-2.5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Action Icons - Cart tetap seperti aslinya -->
+        <div class="flex items-center space-x-6">
+          <!-- Shopping Cart (TIDAK DIUBAH) -->
+          <div class="relative mr-9 cursor-pointer">
+            <div class="w-15 h-15 rounded flex items-center justify-center">
+              <img src="/img/shopping-cart (1).png" class="w-9 h-8" alt="Shopping cart">
+            </div>
+            <span id="cartCounter"
+              class="absolute top-1 -right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+          </div>
+
+          <!-- Enhanced Profile Menu -->
+          <div class="relative group">
+            <button class="flex items-center space-x-1 focus:outline-none">
+              <div class="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block border border-gray-100 z-50">
+              <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">My Account</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Orders</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Settings</a>
+              <div class="border-t border-gray-100 my-1"></div>
+              <a href="landingpage.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Sign out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="bg-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-0">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <!-- Left Content -->
+          <div class="w-full md:w-1/2 mb-8 md:mb-0 animate-fadeIn">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2 animate-slideInLeft">LET'S SHOP &</h2>
+            <h2 class="text-3xl font-bold text-gray-900 mb-6 animate-slideInLeft delay-100">GET THE BEST DISCOUNT</h2>
+            <button
+              class="bg-black text-white px-8 py-2 rounded hover:bg-red-700 font-medium transition-colors duration-300 hover:scale-105 transform hover:shadow-lg">SHOP</button>
+          </div>
+          <!-- Right Image -->
+          <div class="w-full md:w-1/2 flex flex-col justify-end">
+            <div class="mt-auto flex justify-center">
+              <img class="w-96 h-auto max-w-md object-cover" src="/img/jayimut.png" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <p class="text-gray-600 text-sm text-center">
+        Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed id placerat tempor tristique tristique at fusce et.
+        Odio magna
+        sit nam cras pellentesque rhoncus. Quis fringilla pulvinar ut commodo ultricies.
+      </p>
+    </div>
+
+   <div class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-center text-3xl font-bold mb-8">CATEGORY</h2>
+      
+      <!-- Big Promo Card -->
+
+      <!-- Category Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <!-- Category 1 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover:shadow-lg transition-shadow">
+          <div class="relative h-48 overflow-hidden">
+            <img src="/img/woman.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Women">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-4">
+              <h3 class="text-xl font-bold text-white">Women</h3>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Category 2 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover:shadow-lg transition-shadow">
+          <div class="relative h-48 overflow-hidden">
+            <img src="/img/man.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Men">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-4">
+              <h3 class="text-xl font-bold text-white">Men</h3>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Category 3 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover:shadow-lg transition-shadow">
+          <div class="relative h-48 overflow-hidden">
+            <img src="/img/kids.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Kids">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-4">
+              <h3 class="text-xl font-bold text-white">Kids</h3>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Category 4 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover:shadow-lg transition-shadow">
+          <div class="relative h-48 overflow-hidden">
+            <img src="/img/acc.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Accessories">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-4">
+              <h3 class="text-xl font-bold text-white">Accessories</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="max-w-6xl mx-auto px-2 py-8">
+      <!-- Fashion Banner Section -->
+      <div class="bg-gray-200 px-9 mb-8 flex items-center justify-between rounded-md">
+        <div>
+          <h2 class="text-2xl font-bold mb-1 text-black">CLOTHES</h2>
+          <p class="text-lg text-black font-semibold mb-4">Casual, Summer, Winter</p>
+          <br>
+          <br>
+          <button class="bg-black py-2 px-6 rounded-full font-bold text-white">SHOP</button>
+        </div>
+        <img class="h-56 w-auto" src="/img/model.png" alt="">
+      </div>
+      <!-- Our Products Section -->
+      <div class="max-w-6xl mx-auto px-2 py-8">
+        <h3 class="text-center text-2xl font-bold mb-6">OUR PRODUCTS</h3>
+
+        <!-- Ubah dari flex horizontal ke grid vertikal -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Product Card 1 -->
+          <div id="card_1"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=1" class="block">
+              <img id="img_1" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_1" class="text-sm font-medium"></p>
+                <!-- Tambahkan elemen untuk rating -->
+                <div id="rating_1" class="flex items-center mt-1 mb-1">
+                  <!-- Rating stars akan diisi oleh JavaScript -->
+                </div>
+                <p id="price_1" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <!-- Add to Cart Button -->
+            <button onclick="addToCartFromCard(1)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+            <!-- Quick View Button -->
+            <!-- Sale Badge -->
+            <div class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+              SALE
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div id="card_2"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=2" class="block">
+              <img id="img_2" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_2" class="text-sm font-medium"></p>
+                <div id="rating_2" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_2" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(2)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_3"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=3" class="block">
+              <img id="img_3" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_3" class="text-sm font-medium"></p>
+                <div id="rating_3" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_3" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(3)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_4"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=4" class="block">
+              <img id="img_4" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_4" class="text-sm font-medium"></p>
+                <div id="rating_4" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_4" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(4)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_5"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=5" class="block">
+              <img id="img_5" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_5" class="text-sm font-medium"></p>
+                <div id="rating_5" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_5" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(5)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_6"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=6" class="block">
+              <img id="img_6" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_6" class="text-sm font-medium"></p>
+                <div id="rating_6" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_6" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(6)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_7"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=7" class="block">
+              <img id="img_7" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_7" class="text-sm font-medium"></p>
+                <div id="rating_7" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_7" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(7)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="card_8"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=8" class="block">
+              <img id="img_8" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_8" class="text-sm font-medium"></p>
+                <div id="rating_8" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_8" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(8)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+          <div id="card_9"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=9" class="block">
+              <img id="img_9" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_9" class="text-sm font-medium"></p>
+                <div id="rating_9" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_9" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(9)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+          <div id="card_10"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=10" class="block">
+              <img id="img_10" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_10" class="text-sm font-medium"></p>
+                <div id="rating_10" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_10" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(10)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+          <div id="card_11"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=11" class="block">
+              <img id="img_11" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_11" class="text-sm font-medium"></p>
+                <div id="rating_11" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_11" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(11)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+          <div id="card_12"
+            class="text-left relative group transition-all duration-300 ease-in-out transform hover:scale-[1.03] hover:shadow-lg">
+            <a href="/src/detail.html?id=12" class="block">
+              <img id="img_12" src="" alt="" class="w-full h-64 object-cover mb-2 rounded-lg">
+              <div class="p-2">
+                <p id="title_12" class="text-sm font-medium"></p>
+                <div id="rating_12" class="flex items-center mt-1 mb-1"></div>
+                <p id="price_12" class="text-sm font-semibold"></p>
+              </div>
+            </a>
+            <button onclick="addToCartFromCard(12)"
+              class="absolute bottom-20 right-2 bg-black text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg hover:bg-red-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="max-w-6xl mx-auto px-4 py-10">
+          <!-- Sales Banners Section -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Big Sale Banner -->
+            <div class="bg-cover bg-center p-8 flex items-center justify-center relative overflow-hidden group"
+              style="background-image: url('/img/discount.jpeg'); height: 700px">
+              <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-all duration-500"></div>
+              <div class="text-center relative z-10">
+                <h2 class="text-4xl text-red-600 font-bold mb-2 animate-pulse">BIG SALE</h2>
+                <p
+                  class="text-3xl text-white font-semibold transform group-hover:scale-110 transition-transform duration-300">
+                  50% DISCOUNT</p>
+              </div>
+            </div>
+
+            <!-- Spring Sale Banner -->
+            <div class="bg-cover bg-center p-3 flex flex-col justify-start relative overflow-hidden group"
+              style="background-image: url('/img/discount2.jpeg'); height: 700px;">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all duration-500"></div>
+              <div class="relative z-10">
+                <p class="text-4xl text-red-600 font-extrabold mb-1">SPRING SALE!</p>
+                <h3
+                  class="text-3xl text-red-100 font-bold transform group-hover:translate-x-4 transition-transform duration-500">
+                  UP TO 70% OFF</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+
+</html>
